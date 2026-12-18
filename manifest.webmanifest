@@ -1,0 +1,15 @@
+{
+  "name": "어르신 지원금 쉽게 찾기 · AIorSI",
+  "short_name": "어르신 지원금",
+  "description": "Find Korean senior benefits with big text, simple questions, and voice read-aloud.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#db2777",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
