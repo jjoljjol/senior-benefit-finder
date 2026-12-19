@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate benefit data
+        run: node scripts/validate-data.js
       - name: Unit tests
         run: node --test
