@@ -293,10 +293,15 @@ function evaluate(program, answers, age, referenceDate) {
   const period = evaluatePeriod(program.period, referenceDate);
   if (period.status === 'expired') return { matched: false, needsCheck: false, expired: true, period };
   const alreadyReceiving = Boolean(targets.receivingStatus && answers.incomeStatuses.includes(targets.receivingStatus));
+  // 수급 유형을 '잘 모르겠어요'로 고른 경우, 질문만으로 확인할 수 없는 추가 조건
+  // (소득인정액·재산·질환·거주 기간 등)이 있는 제도는 확정 카드가 아니라 '확인 필요'로 보여 준다.
+  const unknownExtraCheck = targets.conditionStatus === 'needs-check' && answers.incomeStatuses.includes('unknown');
+  const needsCheck = alreadyReceiving ? false : (income.needsCheck || unknownExtraCheck);
+  const checkLabel = needsCheck ? (income.checkLabel || (unknownExtraCheck ? '추가 조건 확인 필요' : '확인 필요')) : '';
   return {
     matched: true,
-    needsCheck: income.needsCheck,
-    checkLabel: income.checkLabel || (income.needsCheck ? '확인 필요' : ''),
+    needsCheck,
+    checkLabel,
     alreadyReceiving,
     period,
   };

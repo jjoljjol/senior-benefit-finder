@@ -110,18 +110,25 @@ test('non-recipient ("아무것도 받지 않아요") still sees basic livelihoo
   assert.equal(entry(result, 'senior-transport').needsCheck, false);
 });
 
-test('nearPoor and pension statuses use their own income rules', () => {
-  const nearPoor = ids(run({ incomeStatuses: ['nearPoor'] }));
+test('nearPoor and pension statuses use their own income rules and still show basic livelihood as needs-check', () => {
+  const nearPoorResult = run({ incomeStatuses: ['nearPoor'] });
+  const nearPoor = ids(nearPoorResult);
   assert.ok(nearPoor.includes('energy-efficiency'));
   assert.ok(nearPoor.includes('knee-surgery'));
   assert.ok(nearPoor.includes('custom-care'));
-  assert.ok(!nearPoor.includes('basic-livelihood'));
+  const nearPoorLivelihood = entry(nearPoorResult, 'basic-livelihood');
+  assert.ok(nearPoorLivelihood, '차상위도 기초생활보장 수급 대상이 될 수 있으므로 확인 필요로 포함');
+  assert.equal(nearPoorLivelihood.needsCheck, true);
+  assert.equal(nearPoorLivelihood.checkLabel, '신청 가능 여부 확인 필요');
 
-  const pension = ids(run({ incomeStatuses: ['pension'] }));
-  assert.ok(pension.includes('custom-care'));
-  assert.ok(!pension.includes('basic-livelihood'));
-  assert.ok(!pension.includes('energy-voucher'));
   const pensionResult = run({ incomeStatuses: ['pension'] });
+  const pension = ids(pensionResult);
+  assert.ok(pension.includes('custom-care'));
+  const pensionLivelihood = entry(pensionResult, 'basic-livelihood');
+  assert.ok(pensionLivelihood, '기초연금 수급자도 기초생활보장 확인 필요로 포함');
+  assert.equal(pensionLivelihood.needsCheck, true);
+  assert.equal(pensionLivelihood.checkLabel, '신청 가능 여부 확인 필요');
+  assert.ok(!pension.includes('energy-voucher'));
   assert.equal(entry(pensionResult, 'basic-pension').alreadyReceiving, true);
 });
 
@@ -134,7 +141,10 @@ test('multiple selections: nearPoor + pension combines both rules', () => {
   assert.ok(matched.includes('custom-care'), '기초연금 수급 규칙');
   assert.ok(matched.includes('basic-pension'));
   assert.equal(entry(result, 'basic-pension').alreadyReceiving, true);
-  assert.ok(!matched.includes('basic-livelihood'));
+  const livelihood = entry(result, 'basic-livelihood');
+  assert.ok(livelihood, '차상위+기초연금 조합에서도 기초생활보장 확인 필요로 포함');
+  assert.equal(livelihood.needsCheck, true);
+  assert.equal(livelihood.checkLabel, '신청 가능 여부 확인 필요');
 
   // 안산 장수수당은 기초연금 수급자를 제외하므로, 차상위를 함께 골라도 제외된다.
   const ansan = run({ province: '경기도', district: '안산시', birthYear: 1940, birthMonth: 1, incomeStatuses: ['nearPoor', 'pension'] });
@@ -245,21 +255,63 @@ test('housing condition is evaluated for programs that restrict it', () => {
   assert.equal(matchBenefit(program, answers({ housing: 'rent' }), { referenceDate: REF }).matched, false);
 });
 
-test('basic livelihood false negative fix: none/unknown shown as needs-check, nearPoor/pension still excluded', () => {
-  for (const incomeStatuses of [['none'], ['unknown'], ['basic']]) {
+test('basic livelihood always appears; only already-receiving basic is confirmed, others are needs-check', () => {
+  for (const incomeStatuses of [['basic'], ['nearPoor'], ['pension'], ['none'], ['unknown'], ['basic', 'pension'], ['basic', 'nearPoor'], ['nearPoor', 'pension']]) {
     const result = run({ incomeStatuses });
     const livelihood = entry(result, 'basic-livelihood');
     assert.ok(livelihood, `${incomeStatuses.join(',')} should include basic-livelihood`);
     assert.equal(livelihood.program.content.detail.includes('주거급여'), true);
-    if (incomeStatuses[0] === 'basic') {
+    if (incomeStatuses.includes('basic')) {
+      assert.equal(livelihood.alreadyReceiving, true, `${incomeStatuses.join(',')} already receiving`);
       assert.equal(livelihood.needsCheck, false);
       assert.equal(livelihood.checkLabel, '');
     } else {
-      assert.equal(livelihood.needsCheck, true);
+      assert.equal(livelihood.needsCheck, true, `${incomeStatuses.join(',')} needs check`);
       assert.equal(livelihood.checkLabel, '신청 가능 여부 확인 필요');
     }
   }
-  for (const incomeStatuses of [['nearPoor'], ['pension']]) {
-    assert.ok(!ids(run({ incomeStatuses })).includes('basic-livelihood'));
+});
+
+test('matrix: basic livelihood is included for all 5 income statuses across household and housing combinations', () => {
+  const statuses = [['basic'], ['nearPoor'], ['pension'], ['none'], ['unknown']];
+  for (const incomeStatuses of statuses) {
+    for (const household of ['alone', 'couple', 'family', 'other']) {
+      for (const housing of ['own', 'rent']) {
+        const result = run({ incomeStatuses, household, housing });
+        const livelihood = entry(result, 'basic-livelihood');
+        const tag = `${incomeStatuses.join(',')}/${household}/${housing}`;
+        assert.ok(livelihood, `${tag}: basic-livelihood missing`);
+        if (incomeStatuses[0] === 'basic') {
+          assert.equal(livelihood.alreadyReceiving, true, tag);
+          assert.equal(livelihood.needsCheck, false, tag);
+        } else {
+          assert.equal(livelihood.needsCheck, true, tag);
+          assert.equal(livelihood.checkLabel, '신청 가능 여부 확인 필요', tag);
+        }
+      }
+    }
+  }
+});
+
+test('unknown income status: every program with extra conditions is marked 확인 필요, never confirmed', () => {
+  const result = run({ incomeStatuses: ['unknown'] });
+  const conditional = result.matches.filter((m) => m.program.targets.conditionStatus === 'needs-check');
+  assert.ok(conditional.length >= 10, `expected many conditional programs, got ${conditional.length}`);
+  for (const match of conditional) {
+    assert.equal(match.needsCheck, true, `${match.program.id} must be needs-check for unknown status`);
+    assert.match(match.checkLabel, /확인 필요/, `${match.program.id} check label`);
+  }
+  for (const id of ['health-insurance-discount', 'dementia-screening', 'catastrophic-medical', 'ltc-insurance', 'denture-support', 'implant-support', 'senior-jobs', 'emergency-welfare', 'pneumococcal-vaccine', 'eye-surgery', 'knee-surgery', 'energy-voucher', 'energy-efficiency', 'custom-care', 'emergency-safety']) {
+    const match = entry(result, id);
+    assert.ok(match, `${id} should be shown for unknown status`);
+    assert.equal(match.needsCheck, true, `${id} must show 확인 필요 for unknown status`);
+    assert.match(match.checkLabel, /확인 필요/, `${id} label`);
+  }
+  // Programs whose conditions are fully covered by the questions stay confirmed.
+  for (const id of ['senior-transport', 'senior-culture', 'flu-vaccine']) {
+    const match = entry(result, id);
+    assert.ok(match, `${id} should be shown`);
+    assert.equal(match.needsCheck, false, `${id} has no extra conditions`);
+    assert.equal(match.program.targets.conditionStatus, 'confirmed');
   }
 });
