@@ -123,6 +123,10 @@ export function validateBenefitsData(benefits, { regions = null, minItems = 20 }
     if (targets.receivingStatus !== undefined && !INCOME_STATUSES.includes(targets.receivingStatus)) {
       errors.push(`${where}.targets.receivingStatus: 수급 상태 값이어야 해요.`);
     }
+    // 모든 제도는 추가 조건 검증 상태를 명시해야 한다. 근거 없이 확정 표시하지 않는다.
+    if (!['confirmed', 'needs-check'].includes(targets.conditionStatus)) {
+      errors.push(`${where}.targets.conditionStatus: 'confirmed' 또는 'needs-check'여야 해요.`);
+    }
     if (targets.households !== undefined) {
       validateValueList(targets.households, HOUSEHOLD_VALUES, `${where}.targets.households`, errors, { allowAny: true });
     }

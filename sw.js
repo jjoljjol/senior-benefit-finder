@@ -1,6 +1,6 @@
-const CACHE = 'aiorsi-v0.2.2';
+const CACHE = 'aiorsi-v0.2.3';
 const SHELL = [
-  './', './index.html', './styles.css', './app.js', './app-core.js', './app-render.js', './app-share.js', './finder-core.js',
+  './', './index.html', './styles.css?v=0.2.3', './app.js?v=0.2.3', './app-core.js', './app-render.js', './app-share.js', './finder-core.js',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './terms.html',
   './data/regions.json', './data/benefits-1.json', './data/benefits-2.json', './data/benefits-3.json', './data/benefits-local.json',
 ];

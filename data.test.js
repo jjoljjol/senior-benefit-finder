@@ -26,6 +26,46 @@ test('data files have at least 20 verified benefits and pass validation', () => 
   assert.equal(reportWithRegions.ok, true);
 });
 
+test('every benefit declares a condition verification status and conditional ones are not implicit', () => {
+  for (const benefit of benefits) {
+    assert.ok(['confirmed', 'needs-check'].includes(benefit.targets.conditionStatus), `${benefit.id} conditionStatus`);
+  }
+  assert.ok(benefits.some((b) => b.targets.conditionStatus === 'confirmed'));
+  assert.ok(benefits.some((b) => b.targets.conditionStatus === 'needs-check'));
+  const missing = clone(benefits);
+  delete missing[0].targets.conditionStatus;
+  const report = validateBenefitsData(missing, { regions });
+  assert.equal(report.ok, false);
+  assert.ok(report.errors.some((e) => e.includes('conditionStatus')));
+  const bad = clone(benefits);
+  bad[1].targets.conditionStatus = 'assumed';
+  assert.equal(validateBenefitsData(bad, { regions }).ok, false);
+});
+
+test('version is 0.2.3 across package.json, sw.js and index.html; ads stay hidden slots only', async () => {
+  const { readFileSync } = await import('node:fs');
+  const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+  const sw = readFileSync(new URL('./sw.js', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+  assert.equal(pkg.version, '0.2.3');
+  assert.ok(sw.includes("aiorsi-v0.2.3"));
+  assert.ok(sw.includes('./styles.css?v=0.2.3'));
+  assert.ok(sw.includes('./app.js?v=0.2.3'));
+  assert.ok(html.includes('./styles.css?v=0.2.3'));
+  assert.ok(html.includes('./app.js?v=0.2.3'));
+  assert.equal(/adsbygoogle|googlesyndication|pagead2|google-adsense-account/.test(html), false);
+  assert.equal((html.match(/class="ad-slot" hidden/g) || []).length, 2);
+});
+
+test('header CSS keeps brand and app name on one line at 390px with large text', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.brand,\.brand-app\{white-space:nowrap\}/);
+  assert.match(css, /@media \(max-width:480px\)/);
+  assert.match(css, /html\[data-font="xlarge"\] \.brand\{/);
+  assert.match(css, /html\[data-font="xlarge"\] \.brand-app\{/);
+});
+
 test('every benefit has official source_url and checkedAt', () => {
   for (const program of benefits) {
     assert.match(program.sourceUrl, /^https:\/\//, `${program.id} source URL`);

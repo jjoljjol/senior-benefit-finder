@@ -20,6 +20,7 @@
       "sourceUrl": "https://www.gov.kr/portal/service/serviceInfo/B55353000001",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 65,
         "income": ["basic"],
         "households": ["any"],
@@ -47,6 +48,7 @@
       "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001128&wlfareInfoReldBztpCd=01",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 0,
         "income": ["basic", "nearPoor"],
         "households": ["any"],
@@ -74,6 +76,7 @@
       "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10712010400",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 65,
         "income": ["basic", "nearPoor", "pension"],
         "households": ["alone", "other"],
@@ -101,6 +104,7 @@
       "sourceUrl": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 65,
         "income": ["any"],
         "households": ["alone", "couple", "other"],
@@ -128,6 +132,7 @@
       "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 60,
         "income": ["any"],
         "households": ["any"],
@@ -156,6 +161,7 @@
       "sourceUrl": "https://www.law.go.kr/LSW//admRulInfoP.do?admRulSeq=2100000270516&chrClsCd=010201",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 65,
         "income": ["any"],
         "households": ["any"],
@@ -183,9 +189,10 @@
       "sourceUrl": "https://m.bokjiro.go.kr/ssis-tem/cms/mob/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EB%85%B8%EB%A0%B9%EC%B8%B5).pdf",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 0,
         "income": ["basic"],
-        "incomeCheckFor": ["none", "unknown"],
+        "incomeCheckFor": ["nearPoor", "pension", "none", "unknown"],
         "receivingStatus": "basic",
         "households": ["any"],
         "housing": ["any"],

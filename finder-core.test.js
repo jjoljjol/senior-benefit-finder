@@ -313,7 +313,8 @@ test('UI/static safeguards: detail render, AdSense removal, saved-answer buttons
   assert.ok(app.includes('지난 답은 자동으로 불러오지 않아요'));
 
   // SW network-first + 캐시 범프
-  assert.ok(sw.includes("aiorsi-v0.2.2"));
+  assert.ok(sw.includes("aiorsi-v0.2.3"));
+  assert.equal(sw.includes('aiorsi-v0.2.2'), false);
   assert.equal(sw.includes('aiorsi-v0.2.1'), false);
   assert.ok(sw.includes('network-first'));
   assert.ok(sw.includes("cache: 'no-cache'"));
@@ -327,7 +328,7 @@ test('all 25 benefits have detail text and period-sensitive data flags', () => {
     assert.ok(typeof benefit.content.detail === 'string' && benefit.content.detail.length > 10, benefit.id);
   }
   const basicLivelihood = benefits.find((b) => b.id === 'basic-livelihood');
-  assert.deepEqual(basicLivelihood.targets.incomeCheckFor, ['none', 'unknown']);
+  assert.deepEqual(basicLivelihood.targets.incomeCheckFor, ['nearPoor', 'pension', 'none', 'unknown']);
   assert.equal(basicLivelihood.targets.receivingStatus, 'basic');
   assert.ok(basicLivelihood.content.detail.includes('주거급여'));
   const basicPension = benefits.find((b) => b.id === 'basic-pension');

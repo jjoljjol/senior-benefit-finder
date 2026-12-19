@@ -34,6 +34,24 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .font-btn{min-height:3rem;min-width:3.2rem;padding:.4rem .7rem;font-size:.95rem;font-weight:800;font-family:inherit;color:var(--brand);background:#fff;border:2px solid var(--brand);border-radius:12px;cursor:pointer}
 .font-btn[aria-pressed="true"]{background:var(--brand);color:#fff}
 
+/* 좁은 화면 + 큰 글씨에서도 헤더의 브랜드·앱 이름은 한 줄로 유지한다. */
+html[data-font="large"] .brand{font-size:1.12rem}
+html[data-font="large"] .brand-app{font-size:.8rem}
+html[data-font="xlarge"] .brand{font-size:1.02rem;gap:.35rem}
+html[data-font="xlarge"] .brand-app{font-size:.74rem}
+.brand,.brand-app{white-space:nowrap}
+@media (max-width:480px){
+  .site-header{padding:.6rem .75rem;gap:.45rem .6rem}
+  .brand{font-size:1.05rem;gap:.35rem;min-width:0;flex-wrap:nowrap}
+  .brand-app{font-size:.78rem}
+  .font-label{display:none}
+  .font-controls{gap:.3rem}
+  .font-btn{min-height:2.6rem;min-width:2.8rem;padding:.3rem .45rem;font-size:.85rem}
+  html[data-font="xlarge"] .brand{font-size:.98rem}
+  html[data-font="xlarge"] .brand-app{font-size:.72rem}
+  html[data-font="xlarge"] .font-btn{font-size:.8rem;min-width:2.6rem;padding:.3rem .4rem}
+}
+
 .wrap{max-width:46rem;margin:0 auto;padding:1.1rem 1rem 2rem}
 .hero h1{font-size:2rem;line-height:1.25;margin:.4rem 0 .6rem;letter-spacing:-.02em}
 .lead{margin:0 0 1rem;font-size:1.05rem}

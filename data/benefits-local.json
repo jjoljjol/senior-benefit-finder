@@ -20,6 +20,7 @@
       "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002784&wlfareInfoReldBztpCd=02",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 85,
         "income": ["basic", "nearPoor", "none", "unknown"],
         "excludedIncome": ["pension"],
@@ -48,6 +49,7 @@
       "sourceUrl": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-19.jsp",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 80,
         "income": ["any"],
         "households": ["family", "other"],
@@ -75,6 +77,7 @@
       "sourceUrl": "https://www.seocho.go.kr/site/seocho/04/10403100700002026091509.jsp",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "confirmed",
         "minAge": 65,
         "income": ["any"],
         "households": ["any"],
@@ -102,6 +105,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/318000000408",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "confirmed",
         "minAge": 95,
         "income": ["any"],
         "households": ["any"],
@@ -129,6 +133,7 @@
       "sourceUrl": "https://www.jangsu.go.kr/index.jangsu?menuCd=DOM_000000106005005000",
       "checkedAt": "2026-12-19",
       "targets": {
+        "conditionStatus": "needs-check",
         "minAge": 90,
         "income": ["any"],
         "households": ["family", "other"],
