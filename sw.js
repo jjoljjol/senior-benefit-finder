@@ -1,5 +1,9 @@
-const CACHE = 'aiorsi-v0.1.0';
-const SHELL = ['./', './index.html', './styles.css', './app.js', './app-core.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './terms.html'];
+const CACHE = 'aiorsi-v0.2.1';
+const SHELL = [
+  './', './index.html', './styles.css', './app.js', './app-core.js', './app-render.js', './app-share.js', './finder-core.js',
+  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './terms.html',
+  './data/regions.json', './data/benefits-1.json', './data/benefits-2.json', './data/benefits-3.json', './data/benefits-local.json',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
