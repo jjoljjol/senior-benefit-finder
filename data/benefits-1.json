@@ -22,6 +22,8 @@
       "targets": {
         "minAge": 65,
         "income": ["any"],
+        "incomeCheckFor": ["none", "unknown"],
+        "receivingStatus": "pension",
         "households": ["any"],
         "housing": ["any"],
         "region": { "scope": "nationwide" }

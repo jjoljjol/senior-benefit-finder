@@ -1,7 +1,7 @@
 import { BRAND, formatPageTitle } from './app-core.js';
 import {
-  APP_ID, DATA_FILES, REGIONS_FILE, FONT_SIZES, UI_BIRTH_YEAR_MIN, UI_BIRTH_YEAR_MAX, REFERENCE_YEAR,
-  parseBirthYear, calculateAge, normalizeAnswers, listProvinces, listDistricts, isValidRegion,
+  APP_ID, DATA_FILES, REGIONS_FILE, FONT_SIZES, getReferenceYear, getBirthYearRange,
+  parseBirthYear, parseBirthMonth, calculateAge, normalizeAnswers, listProvinces, listDistricts, isValidRegion,
   matchBenefits, buildShareQuery, buildShareUrl, parseShareQuery,
   buildFamilySummary, buildResultSpeech, buildQuestionSpeech,
 } from './finder-core.js';
@@ -20,7 +20,7 @@ const state = {
   regions: null,
   benefits: [],
   result: null,
-  answers: { birthYear: '', province: '', district: '', incomeStatus: '', household: '', housing: '' },
+  answers: { birthYear: '', birthMonth: '', province: '', district: '', incomeStatuses: [], household: '', housing: '' },
 };
 
 function el(tag, text) {
@@ -117,23 +117,36 @@ function fillDistricts(province, selected = '') {
 }
 function updateAgeResult() {
   const year = parseBirthYear($('birth-year').value);
-  $('age-result').textContent = year === null ? '' : `만 ${calculateAge(year)}세(${REFERENCE_YEAR}년 기준)로 계산했어요.`;
+  if (year === null) { $('age-result').textContent = ''; return; }
+  const month = parseBirthMonth($('birth-month').value);
+  const age = calculateAge(year, { birthMonth: month });
+  $('age-result').textContent = month === null
+    ? `만 ${age}세(태어난 달을 모르면 생일 전으로 보고 한 살 적게 계산했어요 · ${getReferenceYear()}년 기준)`
+    : `만 ${age}세(오늘 날짜 기준 · 태어난 달 반영)로 계산했어요.`;
 }
 function applyAnswersToControls(answers) {
   $('birth-year').value = String(answers.birthYear);
+  $('birth-month').value = answers.birthMonth ? String(answers.birthMonth) : '';
   fillProvinces(answers.province);
   fillDistricts(answers.province, answers.district);
-  for (const [name, value] of [['income', answers.incomeStatus], ['household', answers.household], ['housing', answers.housing]]) {
+  for (const input of document.querySelectorAll('input[name="income"]')) {
+    input.checked = (answers.incomeStatuses || []).includes(input.value);
+  }
+  for (const [name, value] of [['household', answers.household], ['housing', answers.housing]]) {
     for (const input of document.querySelectorAll(`input[name="${name}"]`)) input.checked = input.value === value;
   }
   updateAgeResult();
 }
+function selectedIncomes() {
+  return [...document.querySelectorAll('input[name="income"]:checked')].map((input) => input.value);
+}
 function syncFromControls() {
   const a = state.answers;
   a.birthYear = $('birth-year').value;
+  a.birthMonth = $('birth-month').value;
   a.province = $('province').value;
   a.district = $('district').value;
-  a.incomeStatus = document.querySelector('input[name="income"]:checked')?.value ?? '';
+  a.incomeStatuses = selectedIncomes();
   a.household = document.querySelector('input[name="household"]:checked')?.value ?? '';
   a.housing = document.querySelector('input[name="housing"]:checked')?.value ?? '';
   return a;
@@ -142,7 +155,10 @@ function syncFromControls() {
 function nextAge() {
   const year = parseBirthYear($('birth-year').value);
   if (year === null) { showError('태어난 해를 먼저 골라 주세요.', $('birth-year')); return; }
+  const monthRaw = $('birth-month').value;
+  if (monthRaw !== '' && parseBirthMonth(monthRaw) === null) { showError('태어난 달을 다시 골라 주세요.', $('birth-month')); return; }
   state.answers.birthYear = year;
+  state.answers.birthMonth = monthRaw;
   showStep(1);
 }
 function nextRegion() {
@@ -156,9 +172,12 @@ function nextRegion() {
   showStep(2);
 }
 function nextIncome() {
-  const checked = document.querySelector('input[name="income"]:checked');
-  if (!checked) { showError('해당되는 것을 하나 골라 주세요. 잘 모르면 ‘잘 모르겠어요’를 고르세요.', document.querySelector('input[name="income"]')); return; }
-  state.answers.incomeStatus = checked.value;
+  const values = selectedIncomes();
+  if (values.length === 0) {
+    showError('해당되는 것을 하나 이상 골라 주세요. 잘 모르면 ‘잘 모르겠어요’를 고르세요.', document.querySelector('input[name="income"]'));
+    return;
+  }
+  state.answers.incomeStatuses = values;
   showStep(3);
 }
 function submitLife() {
@@ -178,13 +197,49 @@ function editAnswers() {
 function restart() {
   try { localStorage.removeItem(KEY_ANSWERS); } catch { /* 무시 */ }
   try { history.replaceState(null, '', window.location.pathname); } catch { /* 무시 */ }
-  state.answers = { birthYear: '', province: '', district: '', incomeStatus: '', household: '', housing: '' };
+  state.answers = { birthYear: '', birthMonth: '', province: '', district: '', incomeStatuses: [], household: '', housing: '' };
   $('birth-year').value = '';
+  $('birth-month').value = '';
   fillProvinces('');
   fillDistricts('');
-  for (const input of document.querySelectorAll('#wizard input[type="radio"]')) input.checked = false;
+  for (const input of document.querySelectorAll('#wizard input[type="radio"], #wizard input[type="checkbox"]')) input.checked = false;
   updateAgeResult();
+  updateSavedBox();
   showStep(0);
+}
+
+// ---------- 저장된 답(자동 복원하지 않음) ----------
+function readSavedAnswers() {
+  try {
+    const saved = JSON.parse(read(KEY_ANSWERS) || 'null');
+    if (!saved) return null;
+    if (!isValidRegion(state.regions, String(saved.province || ''), String(saved.district || ''))) return null;
+    return normalizeAnswers(saved);
+  } catch {
+    return null;
+  }
+}
+function updateSavedBox() {
+  const box = $('saved-answers-box');
+  if (!box) return;
+  const saved = readSavedAnswers();
+  box.hidden = !saved;
+  if (!saved) {
+    $('saved-status').textContent = '';
+    return;
+  }
+  $('saved-status').textContent = '지난 답은 자동으로 불러오지 않아요. 버튼을 눌렀을 때만 불러와요.';
+}
+function loadSavedAnswers() {
+  const saved = readSavedAnswers();
+  if (!saved) { updateSavedBox(); return; }
+  state.answers = { ...saved, incomeStatuses: [...saved.incomeStatuses] };
+  applyAnswersToControls(saved);
+  runSearch(false);
+}
+function clearSavedAnswers() {
+  try { localStorage.removeItem(KEY_ANSWERS); } catch { /* 무시 */ }
+  updateSavedBox();
 }
 
 // ---------- 결과 ----------
@@ -200,13 +255,15 @@ function runSearch(updateUrl) {
   stopSpeech();
   state.result = matchBenefits(answers, state.benefits);
   state.view = 'results';
-  state.answers = { ...answers };
+  state.answers = { ...answers, incomeStatuses: [...answers.incomeStatuses] };
   store(KEY_ANSWERS, JSON.stringify(answers));
+  updateSavedBox();
   if (updateUrl) { try { history.replaceState(null, '', buildShareQuery(answers)); } catch { /* 무시 */ } }
   renderResults(state.result, {
     headline: $('results-headline'),
     under: $('under-senior-note'),
     unknown: $('unknown-income-note'),
+    expired: $('expired-note'),
     list: $('benefit-list'),
     preview: $('share-preview'),
     status: $('share-status'),
@@ -231,7 +288,7 @@ async function copyKakao() {
 async function copyUrl() {
   if (!state.result) return;
   const ok = await copyText(buildShareUrl(state.result.answers), $('share-preview'));
-  setShareStatus(ok ? '공유 링크를 복사했어요. 카톡으로 보내면 같은 결과가 열려요.' : COPY_FAIL);
+  setShareStatus(ok ? '공유 링크를 복사했어요. 링크에는 수급 여부가 담기지 않아요.' : COPY_FAIL);
 }
 async function shareNative() {
   if (!state.result || !canShare()) return;
@@ -244,9 +301,28 @@ async function shareNative() {
 function bindEvents() {
   for (const btn of document.querySelectorAll('.font-btn')) btn.addEventListener('click', () => applyFont(btn.dataset.font));
   $('birth-year').addEventListener('change', () => { clearError(); updateAgeResult(); });
+  $('birth-month').addEventListener('change', () => { clearError(); updateAgeResult(); });
   $('province').addEventListener('change', () => { clearError(); fillDistricts($('province').value); });
   $('district').addEventListener('change', clearError);
-  for (const input of document.querySelectorAll('#wizard input[type="radio"]')) input.addEventListener('change', clearError);
+  for (const input of document.querySelectorAll('#wizard input[type="radio"], #wizard input[type="checkbox"]')) {
+    input.addEventListener('change', clearError);
+  }
+  // ‘잘 모르겠어요’와 ‘아무것도 받지 않아요’는 다른 답과 함께 고를 수 없다.
+  for (const input of document.querySelectorAll('input[name="income"]')) {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      if (input.value === 'unknown' || input.value === 'none') {
+        for (const other of document.querySelectorAll('input[name="income"]')) {
+          if (other !== input) other.checked = false;
+        }
+      } else {
+        for (const value of ['unknown', 'none']) {
+          const box = document.querySelector(`input[name="income"][value="${value}"]`);
+          if (box) box.checked = false;
+        }
+      }
+    });
+  }
   $('next-age').addEventListener('click', nextAge);
   $('next-region').addEventListener('click', nextRegion);
   $('prev-region').addEventListener('click', () => showStep(0));
@@ -256,6 +332,8 @@ function bindEvents() {
   $('prev-life').addEventListener('click', () => showStep(2));
   $('edit-answers').addEventListener('click', editAnswers);
   $('restart-btn').addEventListener('click', restart);
+  $('load-saved').addEventListener('click', loadSavedAnswers);
+  $('clear-saved').addEventListener('click', clearSavedAnswers);
   $('tts-play').addEventListener('click', speakCurrent);
   $('tts-stop').addEventListener('click', stopSpeech);
   $('copy-kakao').addEventListener('click', copyKakao);
@@ -277,7 +355,8 @@ async function init() {
   document.title = formatPageTitle(document.body.dataset.appTitle || document.title);
   for (const node of document.querySelectorAll('[data-brand]')) node.textContent = BRAND;
   applyFont(read(KEY_FONT) || 'normal');
-  for (let year = UI_BIRTH_YEAR_MAX; year >= UI_BIRTH_YEAR_MIN; year -= 1) {
+  const { min, max } = getBirthYearRange();
+  for (let year = max; year >= min; year -= 1) {
     const option = el('option', `${year}년생`);
     option.value = String(year);
     $('birth-year').append(option);
@@ -302,20 +381,14 @@ async function init() {
   fillProvinces('');
   fillDistricts('');
 
+  // 공유 링크로 열었을 때만 바로 결과를 보여 준다. 저장된 답은 자동으로 복원하지 않는다.
   const fromQuery = parseShareQuery(window.location.search, state.regions);
-  let restored = null;
-  if (!fromQuery) {
-    try {
-      const saved = JSON.parse(read(KEY_ANSWERS) || 'null');
-      if (saved && isValidRegion(state.regions, String(saved.province || ''), String(saved.district || ''))) restored = normalizeAnswers(saved);
-    } catch { restored = null; }
-  }
-  const initial = fromQuery || restored;
-  if (initial) {
-    state.answers = { ...initial };
-    applyAnswersToControls(initial);
+  if (fromQuery) {
+    state.answers = { ...fromQuery, incomeStatuses: [...fromQuery.incomeStatuses] };
+    applyAnswersToControls(fromQuery);
     runSearch(false);
   } else {
+    updateSavedBox();
     showStep(0);
   }
 }
