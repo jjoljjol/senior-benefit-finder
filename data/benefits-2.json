@@ -1,0 +1,194 @@
+{
+  "benefits": [
+    {
+      "id": "energy-voucher",
+      "name": "에너지바우처",
+      "category": "생활",
+      "summary": "수급 가구의 냉방비·난방비를 바우처로 도와드려요.",
+      "conditionText": "생계·의료·주거·교육급여 중 하나를 받는 세대 중 만 65세 이상 어르신이 있는 세대",
+      "content": {
+        "amountText": "가구원 수에 따라 29만 5,200~70만 1,300원",
+        "detail": "2026년 7월 1일부터 2027년 5월 31일까지 전기, 도시가스, 지역난방, 등유, LPG, 연탄을 사는 데 쓸 수 있어요. 1인 29만 5,200원, 2인 40만 7,500원, 3인 53만 2,700원, 4인 이상 70만 1,300원이에요."
+      },
+      "howToApply": "주민등록상 거주지 읍·면·동 주민센터에 방문하거나 복지로에서 온라인으로 신청하세요. 2026년 6월 15일부터 12월 31일까지 신청할 수 있어요.",
+      "applyTo": "주민센터·복지로",
+      "phone": "1600-3190",
+      "documents": ["신분증", "신청서(주민센터 비치)", "수급자 확인 관련 자료"],
+      "period": "2026. 6. 15. ~ 2026. 12. 31.",
+      "notes": "세대원 모두가 보장시설 수급자이거나, 동절기 연료비를 따로 지원받은 경우에는 중복 지원이 되지 않을 수 있어요.",
+      "sourceLabel": "정부24 에너지바우처",
+      "sourceUrl": "https://www.gov.kr/portal/service/serviceInfo/B55353000001",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["basic"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "energy-efficiency",
+      "name": "저소득층 에너지효율개선",
+      "category": "생활",
+      "summary": "오래된 집의 단열·창호·보일러를 바꿔 드려요.",
+      "conditionText": "기초생활수급가구, 차상위계층, 지자체장 추천을 받은 복지사각지대 저소득가구",
+      "content": {
+        "amountText": "단열·창호·보일러 교체 / 벽걸이 에어컨 지원",
+        "detail": "난방은 단열·창호 공사와 보일러 교체를 가구당 평균 243만 원 규모로 지원해요. 냉방은 가구당 벽걸이 에어컨 1대를 지원해요. 자부담은 없어요."
+      },
+      "howToApply": "주민등록상 거주지 읍·면·동 주민센터에 신청하세요. 신청 기간과 우선순위는 지역마다 달라요.",
+      "applyTo": "주민센터·한국에너지재단",
+      "phone": "1670-7653",
+      "documents": ["지원신청서", "주택소유주 동의서", "수급자 또는 차상위계층 증명서", "지자체장 추천서(사각지대 해당 시)"],
+      "period": "2026. 3. 3. ~ 예산 소진 시 (냉방은 3. 27. 마감)",
+      "notes": "공공임대주택 거주 가구 등은 대상에서 빠질 수 있어요. 최근 2년 안에 같은 사업을 받은 가구는 지원이 어려울 수 있어요.",
+      "sourceLabel": "복지로 저소득층에너지효율개선",
+      "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001128&wlfareInfoReldBztpCd=01",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 0,
+        "income": ["basic", "nearPoor"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "custom-care",
+      "name": "노인맞춤돌봄서비스",
+      "category": "돌봄",
+      "summary": "안부 확인과 생활 돌봄을 집으로 찾아가 드려요.",
+      "conditionText": "만 65세 이상 기초생활수급자·차상위계층·기초연금수급자 중 혼자 또는 조손가구 등 돌봄이 필요한 어르신",
+      "content": {
+        "amountText": "방문·전화 안부 확인과 생활 돌봄(무료)",
+        "detail": "안전 확인, 사회참여, 생활교육, 일상생활 지원 등 필요한 돌봄을 서비스 계획에 따라 집으로 방문하거나 센터에서 드려요."
+      },
+      "howToApply": "주민등록상 주소지 읍·면·동 행정복지센터에 본인, 가족, 이웃이 방문하거나 전화로 신청하세요.",
+      "applyTo": "주민센터(행정복지센터)",
+      "phone": "129",
+      "documents": ["신분증", "신청서(행정복지센터 비치)"],
+      "period": "상시 신청",
+      "notes": "장기요양 등급자 등 비슷한 돌봄 서비스를 받는 분은 대상에서 빠질 수 있어요. 선정 조사 결과에 따라 서비스 내용이 달라져요.",
+      "sourceLabel": "보건복지부 노인맞춤돌봄서비스",
+      "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10712010400",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["basic", "nearPoor", "pension"],
+        "households": ["alone", "other"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "emergency-safety",
+      "name": "독거노인·장애인 응급안전안심서비스",
+      "category": "돌봄",
+      "summary": "집에 응급 호출기와 감지 센서를 무료로 설치해 드려요.",
+      "conditionText": "실제로 혼자 사는 만 65세 이상 어르신(노인 2인·조손가구는 조건 충족 시)",
+      "content": {
+        "amountText": "화재·활동감지 센서와 응급호출기 설치(무료)",
+        "detail": "집 안에 화재 감지기, 활동 감지 센서, 응급 호출 버튼을 설치해 드려요. 움직임이 없거나 응급 상황이 생기면 지역 응급관리요원이 바로 확인해요."
+      },
+      "howToApply": "읍·면·동 행정복지센터 또는 지역 응급안전안심서비스 수행기관에 신청하세요.",
+      "applyTo": "주민센터·지역 수행기관",
+      "phone": "129",
+      "documents": ["신분증", "신청서(현장 작성)"],
+      "period": "상시 신청",
+      "notes": "2인 이상 가구는 75세 이상이거나 질환이 있는 경우 등 조건이 있어요. 설치 장비는 지역 수행기관이 확인해요.",
+      "sourceLabel": "정부24 독거노인·장애인 응급안전안심서비스",
+      "sourceUrl": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["alone", "couple", "other"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "dementia-screening",
+      "name": "치매검진 지원(치매안심센터)",
+      "category": "건강",
+      "summary": "치매 선별검사를 무료로 받고 검사비를 지원받아요.",
+      "conditionText": "만 60세 이상 어르신(진단·감별검사는 기준 중위소득 120% 이하)",
+      "content": {
+        "amountText": "선별검사 무료 · 진단·감별검사 최대 15만·11만 원",
+        "detail": "치매안심센터에서 간단한 인지선별검사(CIST)를 무료로 받아요. 인지저하가 의심되면 협약병원에서 진단검사(최대 15만 원)와 감별검사(최대 8만~11만 원) 비용을 지원받아요."
+      },
+      "howToApply": "주소지 관할 보건소 치매안심센터에 방문해 신청하세요.",
+      "applyTo": "보건소 치매안심센터",
+      "phone": "1899-9988",
+      "documents": ["신분증", "검진 신청서(센터 작성)", "소득 확인 자료(진단·감별검사 해당 시)"],
+      "period": "상시",
+      "notes": "진단·감별검사 지원은 소득 기준과 협약병원 이용 조건이 있어요. 치매안심센터에서 직접 하는 검사는 소득과 관계없이 무료일 수 있어요.",
+      "sourceLabel": "복지로 치매검사비 지원",
+      "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 60,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" },
+        "incomeNote": "선별검사는 소득과 관계없이 무료이고, 진단·감별검사비 지원은 기준 중위소득 120% 이하가 대상이에요."
+      }
+    },
+    {
+      "id": "health-insurance-discount",
+      "name": "건강보험료 경감(65세 이상)",
+      "category": "생활",
+      "summary": "65세 이상이 있는 지역가입자 세대의 건강보험료를 줄여 드려요.",
+      "conditionText": "만 65세 이상 어르신이 있는 지역가입자 세대(소득 360만 원·재산 기준 충족 시)",
+      "content": {
+        "amountText": "지역 건강보험료 최대 30% 경감",
+        "detail": "소득과 재산에 따라 건강보험료를 30%, 20%, 10% 줄여 줘요. 70세 이상 어르신만 사는 세대는 조건을 갖추면 30% 줄여 줘요."
+      },
+      "howToApply": "국민건강보험공단에 전화하거나 가까운 지사에 문의하세요. 대상이 되면 공단에서 보험료를 경감해 드려요.",
+      "applyTo": "국민건강보험공단",
+      "phone": "1577-1000",
+      "documents": ["신분증", "가족관계 확인 자료(필요 시)"],
+      "period": "상시",
+      "notes": "직장가입자와 지역가입자에 따라 적용 기준이 달라요. 소득·재산은 공단에서 확인해요.",
+      "sourceLabel": "국민건강보험공단 보험료 경감고시",
+      "sourceUrl": "https://www.law.go.kr/LSW//admRulInfoP.do?admRulSeq=2100000270516&chrClsCd=010201",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "basic-livelihood",
+      "name": "맞춤형 기초생활보장(기초생활수급)",
+      "category": "소득",
+      "summary": "생활이 어려운 가구에 생계·의료·주거·교육급여를 드려요.",
+      "conditionText": "소득과 재산이 기준 이하인 저소득 가구(급여 종류마다 기준이 달라요)",
+      "content": {
+        "amountText": "생계·의료·주거·교육급여 지원",
+        "detail": "소득인정액이 급여별 선정기준 이하이면 생계급여(현금), 의료급여, 주거급여, 교육급여를 받을 수 있어요. 2026년 1인가구 생계급여 선정기준은 월 82만 556원이에요."
+      },
+      "howToApply": "주소지 읍·면·동 행정복지센터에 방문하거나 복지로에서 온라인으로 신청하세요.",
+      "applyTo": "주민센터·복지로",
+      "phone": "129",
+      "documents": ["신청서(현장 작성)", "신분증", "소득·재산 확인 자료(통장·임대차계약서 등)"],
+      "period": "상시 신청",
+      "notes": "급여 종류별 선정기준이 달라요. 최종 수급 여부는 담당 공무원의 조사로 정해져요.",
+      "sourceLabel": "복지로 2026 나에게 힘이 되는 복지서비스(노령층)",
+      "sourceUrl": "https://m.bokjiro.go.kr/ssis-tem/cms/mob/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EB%85%B8%EB%A0%B9%EC%B8%B5).pdf",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 0,
+        "income": ["basic"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    }
+  ]
+}
