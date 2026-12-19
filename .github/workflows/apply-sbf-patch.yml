@@ -12,9 +12,9 @@ jobs:
           ref: freebuff/senior-benefit-finder-fixes
       - name: Apply patch and test
         run: |
-          cat .sbf-patch-1 .sbf-patch-2 .sbf-patch-3 .sbf-patch-4 | tr -d '\n' | base64 -d | gunzip > /tmp/p
+          cat .sbf-patch-1 .sbf-patch-2 .sbf-patch-3 .sbf-patch-4 .sbf-patch-5 | tr -d '\n' | base64 -d | gunzip > /tmp/p
           git apply /tmp/p
-          git rm -q .sbf-patch-1 .sbf-patch-2 .sbf-patch-3 .sbf-patch-4
+          git rm -q .sbf-patch-1 .sbf-patch-2 .sbf-patch-3 .sbf-patch-4 .sbf-patch-5
           node --check app.js app-render.js finder-core.js sw.js
           node scripts/validate-data.js
           node --test
