@@ -130,3 +130,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* 결과 카드 상세·상태 배지·묶음 제목 */
+.card-detail{margin:.1rem 0 .7rem;font-size:1.05rem;line-height:1.6;background:#fff;border:2px solid var(--line-soft);border-radius:10px;padding:.6rem .75rem}
+.tag-receiving{background:#e0f2fe;color:#075985;border-color:#38bdf8}
+.tag-expiring{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+.group-heading{margin:1.2rem 0 .5rem;font-size:1.25rem;color:var(--brand);border-bottom:3px solid var(--line-soft);padding-bottom:.3rem}

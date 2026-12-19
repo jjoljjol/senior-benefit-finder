@@ -117,6 +117,12 @@ export function validateBenefitsData(benefits, { regions = null, minItems = 20 }
     if (targets.excludedIncome !== undefined) {
       validateValueList(targets.excludedIncome, INCOME_STATUSES, `${where}.targets.excludedIncome`, errors);
     }
+    if (targets.incomeCheckFor !== undefined) {
+      validateValueList(targets.incomeCheckFor, INCOME_STATUSES, `${where}.targets.incomeCheckFor`, errors);
+    }
+    if (targets.receivingStatus !== undefined && !INCOME_STATUSES.includes(targets.receivingStatus)) {
+      errors.push(`${where}.targets.receivingStatus: 수급 상태 값이어야 해요.`);
+    }
     if (targets.households !== undefined) {
       validateValueList(targets.households, HOUSEHOLD_VALUES, `${where}.targets.households`, errors, { allowAny: true });
     }
