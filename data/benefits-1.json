@@ -1,0 +1,194 @@
+{
+  "benefits": [
+    {
+      "id": "basic-pension",
+      "name": "기초연금",
+      "category": "소득",
+      "summary": "만 65세 이상 어르신께 매달 연금을 드려요.",
+      "conditionText": "만 65세 이상이고, 소득인정액이 단독 247만 원·부부 395.2만 원 이하인 어르신",
+      "content": {
+        "amountText": "월 최대 34만 9,700원",
+        "detail": "국민연금 가입기간과 급여액, 가구 유형, 소득 수준에 따라 금액이 줄어들 수 있어요. 부부가구는 1인당 최대 27만 9,760원, 합계 최대 55만 9,520원까지 받을 수 있어요."
+      },
+      "howToApply": "주소지 읍·면·동 주민센터(행정복지센터) 또는 국민연금공단 지사에 방문하거나, 복지로에서 온라인으로 신청하세요. 만 65세 생일이 속하는 달의 1개월 전 초일부터 신청할 수 있어요.",
+      "applyTo": "주민센터·국민연금공단·복지로",
+      "phone": "1355",
+      "documents": ["신분증", "본인 명의 통장 사본", "신청서(현장 작성)", "가족관계증명서(필요 시)"],
+      "period": "상시 신청 · 만 65세 생일 1개월 전부터",
+      "notes": "공무원·군인·사립학교 교직원 등 직역연금 수급자와 그 배우자는 대상에서 빠질 수 있어요. 부양의무자 기준은 적용되지 않아요.",
+      "sourceLabel": "보건복지부 기초연금 누리집",
+      "sourceUrl": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "senior-jobs",
+      "name": "노인일자리 및 사회활동 지원사업",
+      "category": "일자리",
+      "summary": "어르신이 지역에서 활동하고 활동비를 받아요.",
+      "conditionText": "만 65세 이상 어르신(일부 사업은 60세 이상) 중 참여를 원하는 분",
+      "content": {
+        "amountText": "월 최대 29만 원(공익활동형 기준)",
+        "detail": "노인공익활동사업은 월 30시간 이상 활동하면 월 29만 원 이내의 활동비를 받아요. 사회서비스형·취업지원형 등 사업 유형에 따라 활동비와 근무 조건이 달라요."
+      },
+      "howToApply": "주소지 읍·면·동 주민센터 또는 노인일자리 수행기관에 신청하세요. 모집 기간과 선발 기준은 지자체마다 달라요.",
+      "applyTo": "주민센터·노인일자리 수행기관",
+      "phone": "129",
+      "documents": ["신분증", "신청서(현장 작성)", "기초연금 수급자 확인 자료(해당 시)"],
+      "period": "해마다 연초 모집 · 지자체별 모집 기간 다름",
+      "notes": "생계급여 수급자, 건강보험 직장가입자, 장기요양 1~5등급 등은 참여가 제한될 수 있어요. 취업지원형 등 일부 사업은 제외될 수 있어요.",
+      "sourceLabel": "복지로 노인일자리 및 사회활동 지원사업",
+      "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001155&wlfareInfoReldBztpCd=01",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "ltc-insurance",
+      "name": "노인장기요양보험",
+      "category": "돌봄",
+      "summary": "거동이 불편한 어르신께 돌봄 서비스를 드려요.",
+      "conditionText": "만 65세 이상(65세 미만은 치매·뇌혈관질환 등 노인성 질병)으로 6개월 이상 혼자 일상생활이 어려운 어르신",
+      "content": {
+        "amountText": "방문 요양·목욕·간호·요양시설 이용 지원",
+        "detail": "장기요양 등급을 받으면 집으로 방문 요양·목욕·간호를 받거나 주간보호센터·요양시설을 이용할 수 있어요. 본인부담금은 등급과 이용 시설에 따라 달라져요."
+      },
+      "howToApply": "국민건강보험공단 장기요양센터에 인정을 신청하세요. 공단 직원의 방문조사와 등급판정위원회 심의를 거쳐 등급을 정해요.",
+      "applyTo": "국민건강보험공단 지사 장기요양센터",
+      "phone": "1577-1000",
+      "documents": ["장기요양인정신청서", "의사소견서(의료기관 발급)", "신분증"],
+      "period": "상시 신청",
+      "notes": "소득과 관계없이 신청할 수 있지만 등급 판정을 받아야 해요. 65세 미만은 치매·뇌혈관질환·파킨슨병 등 노인성 질병이 있을 때 신청할 수 있어요.",
+      "sourceLabel": "보건복지부 노인장기요양보험",
+      "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10712030100",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "denture-support",
+      "name": "노인 틀니 지원",
+      "category": "건강",
+      "summary": "틀니를 새로 할 때 비용 일부를 건강보험으로 지원해요.",
+      "conditionText": "만 65세 이상으로 윗잇몸이나 아랫잇몸에 치아가 없거나 일부 비어 있는 어르신",
+      "content": {
+        "amountText": "틀니 비용 본인부담 30% (의료급여 1종 5%·2종 15%)",
+        "detail": "완전틀니(레진상·금속상)와 부분틀니(고리 유지형 금속상) 시술 비용의 일부만 본인이 부담해요. 7년에 1회 급여 적용이며, 시술 전에 대상자 등록이 필요해요."
+      },
+      "howToApply": "치과 병·의원 또는 국민건강보험공단 지사에서 대상자 등록을 신청한 뒤 진료를 받으세요. 의료급여 수급자는 주민센터에서도 등록할 수 있어요.",
+      "applyTo": "치과 병·의원·국민건강보험공단",
+      "phone": "1577-1000",
+      "documents": ["신분증", "대상자 등록 신청서", "의료급여증(해당 시)"],
+      "period": "상시 · 시술 전 사전 등록 필수",
+      "notes": "금속을 사용한 틀니나 특수 부분틀니 등은 급여 대상에서 빠질 수 있어요. 장착 후 3개월 이내 6회까지 무상 수리를 받을 수 있어요.",
+      "sourceLabel": "국민건강보험 노인틀니 건강보험 적용",
+      "sourceUrl": "https://www.nhis.or.kr/nhis/policy/wbhada13800m01.do",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "implant-support",
+      "name": "노인 치과 임플란트 지원",
+      "category": "건강",
+      "summary": "임플란트 비용 일부를 건강보험으로 지원해요.",
+      "conditionText": "만 65세 이상으로 치아가 일부 없는 어르신(치아가 하나도 없는 경우 제외)",
+      "content": {
+        "amountText": "임플란트 비용 본인부담 30% · 평생 2개",
+        "detail": "건강보험 가입자 또는 피부양자는 요양급여비용 총액의 30%만 본인이 부담해요. 의료급여 1종은 10%, 2종은 20%를 부담해요. 평생 2개까지 적용돼요."
+      },
+      "howToApply": "치과 병·의원 또는 국민건강보험공단 지사에서 대상자 등록을 신청한 뒤 시술받으세요. 의료급여 수급자는 주민센터에서도 등록할 수 있어요.",
+      "applyTo": "치과 병·의원·국민건강보험공단",
+      "phone": "1577-1000",
+      "documents": ["신분증", "대상자 등록 신청서", "의료급여증(해당 시)"],
+      "period": "상시 · 시술 전 사전 등록 필수",
+      "notes": "임플란트는 평생 2개까지 적용돼요. 65세 이전에 시술받은 경우 등 세부 기준은 국민건강보험공단에 확인하세요.",
+      "sourceLabel": "찾기쉬운 생활법령정보 노인성 질환 의료비 지원",
+      "sourceUrl": "https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=4&cciNo=1&cnpClsNo=2&csmSeq=1963",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 65,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "knee-surgery",
+      "name": "노인 무릎인공관절 수술비 지원",
+      "category": "건강",
+      "summary": "무릎 수술이 필요한 저소득 어르신께 수술비를 드려요.",
+      "conditionText": "만 60세 이상 기초생활수급자·차상위계층·한부모가족 중 무릎인공관절 수술이 필요한 어르신",
+      "content": {
+        "amountText": "한쪽 무릎 기준 최대 120만 원 이내",
+        "detail": "검사비, 진료비, 수술비 중 본인이 내야 하는 금액을 한쪽 무릎 기준 120만 원 한도로 지원해요."
+      },
+      "howToApply": "주소지 보건소에 신청하세요. 지원 결정을 받기 전에 이미 받은 진료나 수술은 지원되지 않아요.",
+      "applyTo": "보건소",
+      "phone": "129",
+      "documents": ["신청서(보건소 비치)", "수급자·차상위계층·한부모가족 증명서", "의사 진단서 또는 소견서", "진료비 영수증"],
+      "period": "연중 접수 · 예산 소진 시 마감될 수 있음",
+      "notes": "수술과 관련 없는 검사비, 간병비, 상급병실료는 지원되지 않아요. 지원 기준과 금액은 보건소마다 다를 수 있어요.",
+      "sourceLabel": "복지로 2026 나에게 힘이 되는 복지서비스(노령층)",
+      "sourceUrl": "https://m.bokjiro.go.kr/ssis-tem/cms/mob/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EB%85%B8%EB%A0%B9%EC%B8%B5).pdf",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 60,
+        "income": ["basic", "nearPoor"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" }
+      }
+    },
+    {
+      "id": "eye-surgery",
+      "name": "노인 개안수술비 지원",
+      "category": "건강",
+      "summary": "눈 검진을 무료로 받고, 수술이 필요하면 수술비를 지원해요.",
+      "conditionText": "만 60세 이상 어르신(무료 안검진) · 기초생활수급자·차상위계층·한부모가족은 개안수술비 지원",
+      "content": {
+        "amountText": "안검진 무료 · 개안수술비 지원",
+        "detail": "시력·안압·안저 검사 등 안검진을 무료로 받아요. 백내장·망막질환·녹내장 등으로 수술이 필요한 저소득 어르신은 개안수술비를 지원받아요."
+      },
+      "howToApply": "주소지 관할 보건소 또는 한국실명예방재단에 신청하세요.",
+      "applyTo": "보건소·한국실명예방재단",
+      "phone": "070-7542-3714",
+      "documents": ["신청서(보건소 비치)", "수급자·차상위계층·한부모가족 증명서", "안과 진단서 또는 진료소견서", "신분증"],
+      "period": "연중 접수 · 예산 소진 시 마감될 수 있음",
+      "notes": "수술 종류와 지원 금액은 보건소마다 다를 수 있어요. 비급여 수술은 지원되지 않을 수 있어요.",
+      "sourceLabel": "보건복지부 노인실명예방관리사업",
+      "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10712010300",
+      "checkedAt": "2026-12-19",
+      "targets": {
+        "minAge": 60,
+        "income": ["any"],
+        "households": ["any"],
+        "housing": ["any"],
+        "region": { "scope": "nationwide" },
+        "incomeNote": "무료 안검진은 소득과 관계없이 받을 수 있고, 개안수술비는 기초생활수급자·차상위계층·한부모가족이 대상이에요."
+      }
+    }
+  ]
+}
